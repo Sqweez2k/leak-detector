@@ -1,3 +1,4 @@
+
 import os
 import asyncio
 import logging
@@ -55,7 +56,7 @@ async def isolate_for_member(channel, member, bot_member, original_overwrites):
     # Start from the original overwrites, retaining unrelated permissions.
     # Deny View Channel to all existing role/member overwrite entries.
     changed = {
-        target: overwrite.copy()
+        target: discord.PermissionOverwrite.from_pair(*overwrite.pair())
         for target, overwrite in original_overwrites.items()
     }
 
